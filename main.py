@@ -18,8 +18,12 @@ PITCH = (
 
 
 def main() -> None:
+    # The gate counts characters, so guard the exact contract here:
+    # one non-blank line, well under the 200-character cap, plain
+    # ASCII so no encoding surprise can change its length on disk.
     assert 1 <= len(PITCH) <= 200, len(PITCH)
     assert "\n" not in PITCH
+    assert PITCH == PITCH.strip() and PITCH.isascii()
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(PITCH + "\n", encoding="utf-8")
